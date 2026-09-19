@@ -1,0 +1,328 @@
+# Findings index
+
+One page per section of `docs/RESOLUTION_NOTES.md`, which is the working log for this project: what was measured, on what hardware, and what it cost to find out. **It includes findings that were later withdrawn** — those are marked, and kept deliberately, because how a wrong answer survived review is usually the more useful half.
+
+New here? **[Start here](Start-here)** picks out a handful worth reading first.
+
+`§CODE` markers in the source point at these pages: a comment citing `§KRZDECSPAN` is the page [KRZDECSPAN](KRZDECSPAN).
+
+## Kurzweil K2000
+
+- [K2KMONO](K2KMONO) — the "Mono" presets are anti-phase, and the pairs really do differ (2026-08-22, MEASURED)
+- [KRZ](KRZ) — K2000 program parameters (envelopes / filter / LFOs) — fix strategy
+- [KRZ-2](KRZ-2) — IMPLEMENTED 2026-06-24
+- [KRZ-3](KRZ-3) — Fidelity gaps found via ConvertWithMoss cross-reference (2026-07-22)
+- [KRZ-4](KRZ-4) — KRZ added as a source format (2026-07-27)
+- [KRZAMPVEL](KRZAMPVEL) — every K2000 voice inherits #199's velocity→amplitude, and the model cannot carry the source's own (2026-09-01)
+- [KRZBANK100](KRZBANK100) — a K2000 bank holds 100 objects per type, not 800
+- [KRZCEILINGUNCLAMPED](KRZCEILINGUNCLAMPED) — zones ship past the ceiling the writer computed
+- [KRZCOARSE](KRZCOARSE) — the PITCH page's Coarse transposition is never read (filed 2026-09-14)
+- [KRZCOARSETUNE](KRZCOARSETUNE) — `zone.coarse_tune` reached the E4B and AKAI writers but never the K2000 one (2026-08-31)
+- [KRZCUTCAL](KRZCUTCAL) — the K2000 cutoff mapping is out by up to 1.8 octaves (2026-08-22)
+- [KRZDBLZERO](KRZDBLZERO) — two consecutive null release stages loop the envelope back to Att1 (2026-08-27)
+- [KRZDECAYRATE](KRZDECAYRATE) — REFUTED: the K2000 decay field is a time to the target after all, and the real defect is the LEVEL (2026-08-31) ⚠️ *withdrawn*
+- [KRZDECSPAN](KRZDECSPAN) — the decay at sustain 0, and why no constant could work (2026-09-19)
+- [KRZDRUMCHAN](KRZDRUMCHAN) — a drum program is silent unless the channel matches DrumChan
+- [KRZENVDEPTH](KRZENVDEPTH) — the K2000 filter-envelope depth, measured but not yet usable (2026-08-22)
+- [KRZENVDEPTH2](KRZENVDEPTH2) — the byte↔cents mapping arrived, and the ceiling was never the full scale (2026-08-22)
+- [KRZENVLOOP](KRZENVLOOP) — a KRZ envelope held past its own total RE-CYCLES instead of holding silent -- NOT a general K2000 firmware defect (2026-08-31, HW-confirmed against the final firmware with a clean control); specific to this project's own output, real cause under investigation (2026-08-27, mechanism 2026-08-31, corrected 2026-08-31)
+- [KRZF3](KRZF3) — a filter in slot F3, and the two ways of being wrong about it (2026-08-17)
+- [KRZF4AMPDEPTH](KRZF4AMPDEPTH) — the K2000 tremolo law, and the constant that must be split before it is used (2026-09-01)
+- [KRZFAMILYTRIM](KRZFAMILYTRIM) — a ~30 dB trim on one sample family only, seen on two targets (2026-09-07)
+- [KRZFILL](KRZFILL) — `id − base` is not position, and the failure is silent (2026-08-17)
+- [KRZKEYMAP](KRZKEYMAP) — per-entry sample assignment: the entry index is off by 12 (FIXED 2026-08-02)
+- [KRZLEVELCURVE](KRZLEVELCURVE) — the K2000 envelope LEVEL field is dB-linear, not linear amplitude percent (2026-08-31)
+- [KRZLFOPITCH](KRZLFOPITCH) — the plausible full scale was the one we had already disproved (2026-08-22)
+- [KRZLFOSIGN](KRZLFOSIGN) — a negative `LfoPitch` is discarded on the KRZ path (2026-09-06)
+- [KRZLONGENVGRID](KRZLONGENVGRID) — `KRZ_ENV_TIME_GRID`'s 5-10s band is unconfirmed at these durations (2026-08-27)
+- [KRZNAME16](KRZNAME16) — a full-length KRZ name picked up the bytes after it (2026-08-09)
+- [KRZNOTCHPOLES](KRZNOTCHPOLES) — `NOTCH FILTER` (code 4) is two-pole (CLOSED 2026-09-14)
+- [KRZNULLRUN](KRZNULLRUN) — the double-null does nothing; the rule was removed (CLOSED 2026-09-14)
+- [KRZPANNIBBLE](KRZPANNIBBLE) — every KRZ zone read hard LEFT; it was a panner wire, not a pan
+- [KRZPANREAD](KRZPANREAD) — the KRZ writer emits pan and the reader never read it (2026-09-01)
+- [KRZRELKNEE](KRZRELKNEE) — the two-leg release wrote an upward "release" below the knee (2026-08-27)
+- [KRZRESKEYTRK](KRZRESKEYTRK) — per-key DSP on the K2000: `F2 RES KeyTrk` and the FUNs (idea, 2026-09-01)
+- [KRZROOTLFO](KRZROOTLFO) — K2000 LFO1->pitch "root-vs-transposed" depth distortion -- WITHDRAWN, and the reference preset's separate note-30 refusal fully explained as a second, unrelated sideband-tool ceiling, not a hardware or content effect (2026-08-31) ⚠️ *withdrawn*
+- [KRZSHAREDGAIN](KRZSHAREDGAIN) — per-zone gain is averaged across presets into one per-sample byte (2026-09-01)
+- [KRZSTEREO](KRZSTEREO) — the stereo sample layout, read from the corpus (2026-08-01)
+- [KRZSTEREO2](KRZSTEREO2) — what makes a stereo sample play as stereo (2026-08-02)
+- [KRZUPPITCH](KRZUPPITCH) — the up-pitch ceiling is an octave higher than we clamp to
+- [KRZV9RUN](KRZV9RUN) — the K2000 verification of MX9, and what each fix did
+- [KRZVELBOUND](KRZVELBOUND) — a K2000 dynamic-mark boundary cannot resolve a note landing exactly on it (2026-08-30, HW-confirmed)
+- [KRZVELFOLD](KRZVELFOLD) — the KRZ writer destroys a K2000's own velocity cord, and it is what remains after §CUTOFFHZ (2026-08-25)
+- [KRZVELOFFSET](KRZVELOFFSET) — the pivot asymmetry's predicted level deficit, written down before it is measured (2026-09-01)
+- [KRZVELSPLIT](KRZVELSPLIT) — a pure velocity split has nothing for disjoint-fuse to fuse (2026-08-30)
+- [KRZWRONGSAMPLE](KRZWRONGSAMPLE) — a keymap run points at the wrong sample object
+
+## AKAI S1000 / S3000
+
+- [AKAIAMPENV](AKAIAMPENV) — the AKAI reader drops the amplitude envelope too, and that explains everything left over (2026-08-23)
+- [AKAIATTACK](AKAIATTACK) — the attack we throw away, and the first law anyone has offered for it
+- [AKAIAUX](AKAIAUX) — first read of the four auxiliary file types (2026-08-17)
+- [AKAIAUX-2](AKAIAUX-2) — the drum-input and multi files, read off the disk (2026-08-18)
+- [AKAIAUXDEFAULT](AKAIAUXDEFAULT) — `.X` and `.T` do not need decoding to be written correctly (2026-08-18)
+- [AKAICAPTUREGAP](AKAICAPTUREGAP) — the capture that started it does not match the file, and that is unresolved (2026-08-23)
+- [AKAICARDTRANSFER](AKAICARDTRANSFER) — an AKAI append wrote source rates instead of resampled ones, off the media path not the converter (2026-08-30)
+- [AKAICHOKECURVE](AKAICHOKECURVE) — the AKAI mute-cut's real two-stage curve is wired for K2000 output only, pending E4B/EIII verification (2026-08-31)
+- [AKAICHOKEFILTER](AKAICHOKEFILTER) — the velocity-to-filter floor fold clamped the resting corner but not the depth (2026-08-31)
+- [AKAICORNER](AKAICORNER) — the filter corner must clear the played fundamentals
+- [AKAICORPUSDENOM](AKAICORPUSDENOM) — the mode split was 6 of 64 images, and it swaps HP and EQ (2026-09-10)
+- [AKAIDELETE](AKAIDELETE) — the delete-type enum, and why it must never be swept (2026-08-18)
+- [AKAIENV2](AKAIENV2) — the filter envelope: measured for eight days, unwired for two stale reasons
+- [AKAIENV2DEPTH](AKAIENV2DEPTH) — we sweep the filter clean out of the audio band (2026-08-23)
+- [AKAIENV2FLOOR](AKAIENV2FLOOR) — a zero attack converts to 66 ms, and that is where the click went (2026-08-23)
+- [AKAIENV2FLOOR-2](AKAIENV2FLOOR-2) — where a downward ENV2 sweep actually stops (2026-09-08)
+- [AKAIENV2PEAK](AKAIENV2PEAK) — the filter envelope was read at its sustain and written as its peak, and that is where the click went (2026-08-25)
+- [AKAIENV2SUSTAIN](AKAIENV2SUSTAIN) — a filter envelope with sustain 0 is written as no envelope
+- [AKAIFIL2](AKAIFIL2) — wiring the IB-304F second filter into both directions (2026-09-09)
+- [AKAIFIL2ARCH](AKAIFIL2ARCH) — the three taps are different filter orders (2026-09-10)
+- [AKAIFIL2CLOSE](AKAIFIL2CLOSE) — the law extended, and the last survivor of the mode-factor class falls (2026-09-10)
+- [AKAIFIL2CONV](AKAIFIL2CONV) — two instances of a fix are not two instances of evidence (2026-09-09)
+- [AKAIFIL2FR](AKAIFIL2FR) — the filter-2 corner law, and a premise that was two quantities (2026-09-09)
+- [AKAIFIL2HPREF](AKAIFIL2HPREF) — the whole highpass column moved, and the grouping is now unresolved (2026-09-09)
+- [AKAIFIL2MODES](AKAIFIL2MODES) — every mode has a ladder, and there are two exponents (2026-09-09)
+- [AKAIFIL2ONELAW](AKAIFIL2ONELAW) — there is one tuning law, and it was mode 0's all along (2026-09-10)
+- [AKAIFIL2POLES](AKAIFIL2POLES) — filter 2 IS 2-pole, with a very wide knee (2026-09-09)
+- [AKAIFILT2](AKAIFILT2) — the IB-304F option, and what to do about filter order in both directions (2026-08-24)
+- [AKAIFILTQTY](AKAIFILTQTY) — two AKAI filter laws that disagree, for a principled reason (2026-08-18, OPEN — DEFINITIONAL)
+- [AKAIFILTREAD](AKAIFILTREAD) — the reader reads the filter and drops it, and the law it would need may be stale
+- [AKAIFILTSWEEP](AKAIFILTSWEEP) — the four AKAI zeros are NOT faithful (conclusion WITHDRAWN) ⚠️ *withdrawn*
+- [AKAIFIXPLAN](AKAIFIXPLAN) — the plan to actually fix it (2026-08-23)
+- [AKAIFIXPLAN2](AKAIFIXPLAN2) — what is left, and what each item is blocked on (2026-08-23)
+- [AKAIFLOORSPAN](AKAIFLOORSPAN) — the corner floor cannot be reached by a source without a velocity sweep
+- [AKAIFLT2QDENSE](AKAIFLT2QDENSE) — all 32 depths measured, and the bin width was the whole story (2026-09-10)
+- [AKAIFLT2RES](AKAIFLT2RES) — filter 2's resonance, and a constant nearly moved on a mislabelled number (2026-09-10)
+- [AKAIIB304F](AKAIIB304F) — the second filter board, and the 4-pole slope we currently drop (2026-09-08)
+- [AKAIIDTHIEF](AKAIIDTHIEF) — a sidecar file stole the SCSI id and the image was never served (2026-08-18, FIXED — HARDWARE-CONFIRMED)
+- [AKAIIMG](AKAIIMG) — AKAI disk images: written, read, and byte-identical to an independent implementation (2026-08-05)
+- [AKAIKEYFOLLOWHW](AKAIKEYFOLLOWHW) — key tracking fails its first hardware test, and the test only happened because the parameter was missing (2026-08-25)
+- [AKAILAYERGAP](AKAILAYERGAP) — a partial layer fusion left a hole that gap-fill patched with the wrong sample (2026-08-31)
+- [AKAILEADSPACE](AKAILEADSPACE) — a sample whose name begins with a space will not load
+- [AKAILFO](AKAILFO) — the reader never read the LFO, so every conversion lost its vibrato (2026-08-24)
+- [AKAILFO2RATE](AKAILFO2RATE) — LFO2 does not run at twice LFO1; every AKAI pan program is at half rate (2026-09-06)
+- [AKAILFOAMP](AKAILFOAMP) — the AKAI tremolo law is a product, and the model's ceiling was below the material (2026-09-01)
+- [AKAILFODEP](AKAILFODEP) — the AKAI LFO depth byte is never written (2026-09-06)
+- [AKAILFOWAVE](AKAILFOWAVE) — LFO1WAVE was never read, every AKAI conversion assumed triangle (2026-08-31)
+- [AKAILOADTYPE](AKAILOADTYPE) — LOAD type 1 loads no samples, contradicting our SAVE-type note (2026-08-18, OPEN)
+- [AKAILOOPAT](AKAILOOPAT) — LOOPAT1 is the loop END; we wrote the loop START into it (2026-08-18, FIXED)
+- [AKAILOOPCROSS](AKAILOOPCROSS) — the pool-base conclusion is REFUTED BY THE CORPUS; loop_start is the suspect (2026-08-18, REOPENED) ⚠️ *withdrawn*
+- [AKAILOOPRATE](AKAILOOPRATE) — RETRACTED: the loop does not play 11% fast; I measured a stacked sine (2026-08-18) ⚠️ *withdrawn*
+- [AKAILOOPSEM](AKAILOOPSEM) — our loop convention is the reverse of the factory one (2026-08-18, ESTABLISHED; NOT the cause of the silence)
+- [AKAILPTCH](AKAILPTCH) — the LFO is gated per keygroup, and the depth law has an unrecorded dependency (2026-08-24)
+- [AKAIMUTEGRP](AKAIMUTEGRP) — the click is a mute group, and E4B cannot express it (2026-08-23)
+- [AKAIMUTESCOPE](AKAIMUTESCOPE) — the mute cut was applied to a whole voice when it can only bite on shared keys (2026-08-25)
+- [AKAINAME](AKAINAME) — one sample, one name, and the cached directory that hid it (2026-08-16)
+- [AKAINAME12](AKAINAME12) — two bench samples truncated to the same 12-character name (2026-08-18, FIXED)
+- [AKAINAMEDOT](AKAINAMEDOT) — the AKAI program name was run through a filename helper and lost its tail (2026-09-01)
+- [AKAIOBJCAPS](AKAIOBJCAPS) — the AKAI service manual specifies 255 samples / 254 programs, and the splitter allows 509 of each (2026-08-23)
+- [AKAIPOOLBASE](AKAIPOOLBASE) — the silent first program, and a fix that was only ever described
+- [AKAIPRGCLAMP](AKAIPRGCLAMP) — WITHDRAWN: the clamp is not silent and the fix I proposed was already rejected (2026-08-18) ⚠️ *withdrawn*
+- [AKAIPRGNUM0](AKAIPRGNUM0) — fallback-numbering-starts-at-1 proposed and REVERTED same night: it fixes an operating-procedure question, not our output (2026-08-31)
+- [AKAIPRGNUMREAD](AKAIPRGNUMREAD) — the writer's "honour the source" branch is unreachable from AKAI (2026-09-11)
+- [AKAIPROGSCOPE](AKAIPROGSCOPE) — three program-scope fields we drop, and what it would take to apply them (2026-09-08)
+- [AKAIRATEQUANT](AKAIRATEQUANT) — sample-header byte 0x01 selects the playback rate; SSRATE is descriptive only (2026-08-18, CONFIRMED — FIXED)
+- [AKAIRATEREAD](AKAIRATEREAD) — the reader takes SSRATE, the writer trusts byte 0x01
+- [AKAIRATESNAP](AKAIRATESNAP) — the converter diagnosed it correctly and a redirect_stdout cut the wire (2026-09-11)
+- [AKAIRELSPAN](AKAIRELSPAN) — the release is the one stage whose endpoint neither machine defines, and we matched seconds across it (2026-08-24)
+- [AKAIRELTEST](AKAIRELTEST) — the release test, and the artefact that was my own disc (2026-08-18, PASSED)
+- [AKAIRESAVE](AKAIRESAVE) — the `??` regions, answered on an S3000XL (2026-08-17)
+- [AKAISDATA](AKAISDATA) — we write 0 into the sample-data address; it is a real deviation with no effect (2026-08-18, CLOSED — COSMETIC)
+- [AKAISTEREO](AKAISTEREO) — the sampler does NOT pair `-L`/`-R` (2026-08-17, measured)
+- [AKAISTEREO2](AKAISTEREO2) — the layout, read off real library discs (2026-08-22, READY TO IMPLEMENT)
+- [AKAISTEREO3](AKAISTEREO3) — stereo output confirmed on the S3000XL, first load (2026-08-22)
+- [AKAISUSTSAT](AKAISUSTSAT) — the ENV2 product law is refuted: SUSTN2 saturates at or below 60 (2026-09-06) ⚠️ *withdrawn*
+- [AKAITUNEREAD](AKAITUNEREAD) — the AKAI reader still divides zone tune by 16; the writer was fixed on 2026-08-11 and the reader was not (2026-08-23)
+- [AKAIUNKNOWNDUP](AKAIUNKNOWNDUP) — the undecodable-record diagnostic multiplied across reads (2026-08-18, FIXED)
+- [AKAIVELARCH](AKAIVELARCH) — the reference preset's velocity architecture is level plus filter-envelope depth plus attack rate, and only the level is carried (2026-09-01)
+- [AKAIVELFILT](AKAIVELFILT) — a zone that fires and makes no sound (2026-08-17)
+- [AKAIVELZONE](AKAIVELZONE) — overlapping velocity zones LAYER on the S3000XL (2026-08-17)
+- [AKAIVFR](AKAIVFR) — S3000XL velocity→filter is keygroup byte 151 (2026-08-16, measured)
+- [AKAIVFRREAD](AKAIVFRREAD) — the AKAI reader finally populates velocity->filter, gated by which assignable slot actually names velocity (2026-08-31)
+- [AKAIZONELOUD](AKAIZONELOUD) — the AKAI reader drops per-zone loudness, and writes +1 dB where it means unity (2026-08-23)
+
+## E-mu (E4XT, EIII, ESI)
+
+- [E4BATKRATE](E4BATKRATE) — the E4XT attack byte runs 1.84x slow, measured and corrected (2026-09-07)
+- [E4BDOUBLETRIM](E4BDOUBLETRIM) — the velocity-pivot trim is written TWICE (CONFIRMED, FIXED)
+- [E4BENVSPAN](E4BENVSPAN) — the E4B writer encodes envelope rates with the span and the parser decodes without it (2026-08-23)
+- [E4BFENVUNIT](E4BFENVUNIT) — the filter envelope is right by cancellation, not by construction (2026-08-24)
+- [E4BFILTCAL](E4BFILTCAL) — Cutoff, resonance and zone-gain measured on the E4XT (2026-07-31)
+- [E4BFTYPE](E4BFTYPE) — `vpar[58]` is a GROUPED code, not a sequential index (2026-08-18)
+- [E4BLEVEL](E4BLEVEL) — Amp-envelope sustain LEVEL byte is exponential/dB-law on real hardware — WRITER FIXED + HW-CONFIRMED (2026-07-28)
+- [E4BLOOPREL](E4BLOOPREL) — every looped sample we have ever written had no release at all (2026-08-24)
+- [E4BNAMEDEDUP](E4BNAMEDEDUP) — the E4XT rebinds a merged bank's zones to already-resident samples of the same name (2026-08-24)
+- [E4BNULL](E4BNULL) — the E4XT half of MX9 is a confirmed null, and the near-miss inside it
+- [E4BPARAMHUNT](E4BPARAMHUNT) — Live-SysEx parameter hunting: a new, fast method for finding unknown `vpar` bytes (2026-07-28)
+- [E4BRATE](E4BRATE) — EOS4 sample-rate field (how to fix the resample pitch bug)
+- [E4BRATE2](E4BRATE2) — the rate-pitch formula confirmed on machine-authored material (2026-08-16)
+- [E4BRATEANCHOR](E4BRATEANCHOR) — our EOS rate law is 18-25% fast, and four fresh points say which anchor is right (2026-08-24)
+- [E4BRATEMOD](E4BRATEMOD) — envelope-rate modulation is not representable at byte level
+- [E4BREAD](E4BREAD) — E4B reading gaps found via ConvertWithMoss's independent E4B reader (FIXED 2026-07-26)
+- [E4BREAD2](E4BREAD2) — Two more E4B reading gaps found via ConvertWithMoss PR #242 (FIXED 2026-07-28)
+- [E4BSOURCEID](E4BSOURCEID) — the two sides of the matrix came from different sources (2026-09-11)
+- [E4BSTEREO](E4BSTEREO) — E4B stereo samples: layout RE'd from the corpus, decode bug fixed, write side implemented (2026-07-29)
+- [E4BTREMOLO](E4BTREMOLO) — the E4B writer has no LFO→AmpVol cord (filed 2026-09-14, RESOLVED 2026-09-17)
+- [E4BZEROSUSRELEASE](E4BZEROSUSRELEASE) — a zero sustain encoded every release as an instant cut (2026-09-08)
+- [E4XTAKAIENV](E4XTAKAIENV) — the envelopes are differently shaped, and the tool that found it was not looking (2026-09-11)
+- [E4XTCORDSAT](E4XTCORDSAT) — the velocity→filter saturation guard is unreachable
+- [E4XTQCAL](E4XTQCAL) — the E4XT resonance parameter, measured, and it tops out below what AKAI sources ask for (2026-08-23)
+- [E4XTQSHIFT](E4XTQSHIFT) — cutoff and resonance are not independent, and the cutoff table is 0.4 octaves dark (2026-08-24)
+- [E4XTVELSRC](E4XTVELSRC) — REFUTED: `Vel<` is not what the EOS library uses; a real library CD is 96.9 % `Vel+` (2026-09-04) ⚠️ *withdrawn*
+- [E4XTVOLSLOPE](E4XTVOLSLOPE) — the volume law's linear term looks ~2.5% high (four points, NOT a refit)
+- [EIII](EIII) — E-mu Emulator IIIX/ESI writer+parser (design notes, 2026-07-28)
+- [EIII-2](EIII-2) — Five reader gaps found cross-referencing ConvertWithMoss (FIXED 2026-07-29)
+- [EOSRATEPIECE](EOSRATEPIECE) — the EOS envelope rate law is piecewise, and ours is one exponential
+
+## Akai MPC (the source)
+
+- [MPC39](MPC39) — MPC Standalone 3.9.0 gzipped-JSON `.xpm` parser (how to fix)
+- [MPC3BANK](MPC3BANK) — an MPC 3 project is a bank; every keygroup track is a preset (2026-08-03)
+- [MPC3D3](MPC3D3) — track and project containers, and exact sample resolution (FIXED 2026-08-03)
+- [MPC3XPM](MPC3XPM) — MPC 3.x `.xpm` is gzip+JSON, not XML (found 2026-07-30)
+- [MPCCUTOFF](MPCCUTOFF) — the MPC 3 cutoff knob, measured (SETTLED 2026-08-03, hardware)
+- [MPCENV](MPCENV) — MPC 3 envelope times, measured (SETTLED 2026-08-03, hardware)
+- [MPCENVREL](MPCENVREL) — the MPC release law's SECONDS are ~2.8x short; the decay's shape is wrong
+- [MPCFILT](MPCFILT) — MPC filter dropped at max cutoff (FIXED 2026-08-31)
+- [MPCFILTER](MPCFILTER) — the MPC filter section, measured (SETTLED 2026-09-01, hardware)
+- [MPCLFOAMP](MPCLFOAMP) — the MPC's tremolo sinks its own centre (MEASURED + BUILT 2026-09-17)
+- [MPCSRC](MPCSRC) — the source A/B: two presets faithful, one different by design, and three wrong diagnoses on the way (2026-09-04)
+- [MPCVELATK](MPCVELATK) — the MPC has velocity→attack, and we drop it on 35% of keygroups
+- [MPCVELSHAPE](MPCVELSHAPE) — the MPC's velocity curve is not dB-linear and the other three are, so our scalar swing is 14 dB RMS wrong (2026-09-04)
+- [XPM](XPM) — fix strategy (2026-06-24)
+- [XPMDRUM](XPMDRUM) — MPC drum programs convert; sample-free program types now refuse (2026-08-03)
+- [XPMDRUM2X](XPMDRUM2X) — an MPC 2.x project gathered only its keygroup programs (FIXED 2026-08-04)
+- [XPMGAPS](XPMGAPS) — three MPC layer fields we drop and ConvertWithMoss reads (**1 and 2 IMPLEMENTED 2026-08-03**, branch `cwm_ketchup`)
+- [XPMLANEMIX](XPMLANEMIX) — a sparse layer shifts every later layer into the wrong voice
+- [XPMLFONEST](XPMLFONEST) — two XPM layouts, and we only read one of them
+- [XPMNAMES](XPMNAMES) — truncated-name dedup silently dropped every second sample (FIXED 2026-08-04)
+- [XPMNOROOTFIXED](XPMNOROOTFIXED) — "no root + full range" is not the same as "fixed pitch"
+- [XPMPADMAP](XPMPADMAP) — the pad→note map is authoritative (ANSWERED on hardware 2026-09-14)
+- [XPMREV](XPMREV) — HW-1 answered: the MPC does reverse on `Direction` (2026-08-04, measured)
+- [XPMSLICEVETO](XPMSLICEVETO) — a placeholder loop means the slice window is not one (2026-09-18)
+- [XPMTRUNC](XPMTRUNC) — head-vs-tail sample-name truncation, decided per program (2026-08-04)
+- [XPMXFADE](XPMXFADE) — HW-2 answered: the MPC does not apply the loop crossfade (2026-08-04, measured)
+
+## Method, corpus and cross-cutting
+
+- [ABDISC](ABDISC) — the A/B disc: new code beside the build that was actually heard (2026-08-22)
+- [AGREEMENT](AGREEMENT) — what a second source actually rules out
+- [ANCHOR](ANCHOR) — the offset is a property of the rig, not of the capture
+- [ANCHORCHECK](ANCHORCHECK) — a flat signal cannot catch a late anchor
+- [ASKFORDEFINITIONS](ASKFORDEFINITIONS) — the two corrections that came from questions, not measurements (2026-08-18)
+- [ATKBIAS](ATKBIAS) — fixing the two attack laws
+- [ATKCAL](ATKCAL) — closing the attack timing: put the sweep on the disc (2026-08-22)
+- [ATKCAL2](ATKCAL2) — the on-disc sweep failed its own gate, and the design was mine (2026-08-22)
+- [ATKMEAS](ATKMEAS) — the filter-envelope attack, measured at last (2026-08-22)
+- [ATKPATH](ATKPATH) — two capture paths disagree by 28% on identical bytes
+- [ATTACKSHAPE](ATTACKSHAPE) — "attack time" means different things on the MPC and the E4XT
+- [ATTACKTRUNCATION](ATTACKTRUNCATION) — a patch whose attack outlasts the probe is scored on its ramp (2026-09-07)
+- [AUTOLOOP](AUTOLOOP) — Auto sustain-loop (IMPLEMENTED, branch `autoloop`, 2026-07-25)
+- [BALANCEUNDEF](BALANCEUNDEF) — a balance ratio is undefined when one channel is at the floor (2026-09-07)
+- [BB](BB) — §BB. Band-Boost (BB 2P/4P/6P/8P) filters → wrong target (2026-06-25)
+- [BOARDFITTED](BOARDFITTED) — the IB-304F went in, and every audio measurement became undated (2026-09-08)
+- [BUILDAROUND](BUILDAROUND) — three test-material failures, one cause (2026-08-22)
+- [CAPTUREPORTS](CAPTUREPORTS) — proving an instrument is silent, rather than assuming a port (2026-08-22, MEASURED)
+- [CORPUSRT](CORPUSRT) — round-tripping the corpus, and the eight defects it found in two hours (2026-08-24)
+- [CR](CR) — Code-review findings (2026-06-10), fix recipes
+- [CROSSROUTEINFER](CROSSROUTEINFER) — agreement on one route is not evidence for another (2026-09-07)
+- [CUTCALDEAD](CUTCALDEAD) — a calibration disc whose parameter was not wired (2026-08-22)
+- [CUTOFFHZ](CUTOFFHZ) — `filter_cutoff` now carries hertz, and the corpus says how much that was costing (2026-08-25)
+- [CUTOFFKNOB](CUTOFFKNOB) — a candidate MPC knob → Hz curve, from ConvertWithMoss (**REFUTED 2026-08-03**, see §MPCCUTOFF) ⚠️ *withdrawn*
+- [CWM](CWM) — SFZ/SF2 volume LFO (tremolo) reading, read-side only (2026-07-28)
+- [CWM19](CWM19) — Input-parser feature-parity gaps found via ConvertWithMoss 19.1.0 (2026-07-25)
+- [CWM201](CWM201) — ConvertWithMoss 20.1.0 cross-check (2026-08-08)
+- [CWM202](CWM202) — ConvertWithMoss cross-check (2026-08-13)
+- [CWMPR400403](CWMPR400403) — checking two ConvertWithMoss PRs for derivation, and what they showed us (2026-09-08)
+- [DEFPARAM](DEFPARAM) — six definitional parameters, all inside tooling adopted to make two sides comparable (2026-09-11)
+- [DIAGIFACE](DIAGIFACE) — the structured diagnostics interface, and the hole a consumer found
+- [DRUMKEYFOLLOW](DRUMKEYFOLLOW) — a confident 0.000 that the files refute
+- [ENV2CONTOUR](ENV2CONTOUR) — the envelope works better than §ENV2RESULT said, and the metric was the problem (2026-08-22, CORRECTION)
+- [ENV2DEPTH](ENV2DEPTH) — the E4B side is a product too, so the fix is a constant (2026-08-22)
+- [ENV2DEPTH2](ENV2DEPTH2) — the compression was three points, and the fix is shipped (2026-08-22)
+- [ENV2FLOOR](ENV2FLOOR) — the filter envelope cannot attack faster than 66 ms, and that is the missing "snap" (2026-08-22)
+- [ENV2RESULT](ENV2RESULT) — the filter envelope works, and is not enough (2026-08-22, MEASURED)
+- [ENVLEVELAGREE](ENVLEVELAGREE) — two independent fits agree, and neither is §39's (2026-08-22)
+- [ENVRATESLOPE](ENVRATESLOPE) — the two envelopes share a slope, not a law (2026-08-22)
+- [ENVSPAN](ENVSPAN) — ANSWERED: the EOS envelope byte is a RATE (2026-08-18, hardware)
+- [FAILOPENCHECK](FAILOPENCHECK) — the onset check under-counted, and that direction reads as clean (2026-09-07)
+- [FECLAMP](FECLAMP) — a real difference, measured with a ruler that had hit its ceiling (2026-08-18)
+- [FENVFULLSCALE](FENVFULLSCALE) — two values for one quantity, 41% apart (2026-08-22)
+- [FENVORDER](FENVORDER) — the E4XT filter envelope's traversal order is NOT established (2026-08-22, NEGATIVE)
+- [FENVORDER2](FENVORDER2) — the traversal order is measured, and our parser had it right (2026-08-22, RESOLVED)
+- [FIL2FRGAP](FIL2FRGAP) — filling the 45–64 hole in the filter-2 corner table
+- [FIRSTSTEP](FIRSTSTEP) — four laws in one day that are wrong at their bottom rung (2026-08-24)
+- [GAINVSFILTER](GAINVSFILTER) — quiet is not the same as over-filtered
+- [GATESUBJECT](GATESUBJECT) — gates that the wrong subject can satisfy (2026-09-02)
+- [GIGE2E](GIGE2E) — GigaSampler end to end, over 146 real files (2026-08-09)
+- [GRANULARITY](GRANULARITY) — one false member says nothing about its neighbours (2026-08-18)
+- [HWSAFETY](HWSAFETY) — driving an instrument somebody else is sitting at (2026-09-02)
+- [IB304FDOC](IB304FDOC) — what the service manual says about the second filter board (2026-08-23)
+- [IDENTIFIERS](IDENTIFIERS) — six wrong objects, zero wrong sums (2026-08-19/20)
+- [INERTCHANGE](INERTCHANGE) — four defects in one night, all of them changes that looked applied (2026-08-24)
+- [ISODIR](ISODIR) — EMU3 CD image drops banks past the 16th (how to fix)
+- [K2ALGWALK](K2ALGWALK) — mapping every K2000 algorithm's blocks and function codes
+- [K2DSP](K2DSP) — the K2000 F1 slot is a DSP block, not a filter (2026-08-16, measured)
+- [K2PANWIRES](K2PANWIRES) — we write a PANNER and never spread its two wires, so it is silent (2026-09-06)
+- [KR2E4LEVEL](KR2E4LEVEL) — the KRZ→E4B row is 20 dB down; NOT the trim, cause still open
+- [LAWRANGE](LAWRANGE) — the audit: what every fitted law does outside its calibrated range (2026-08-24)
+- [LFODEPTHRANGE](LFODEPTHRANGE) — the LFO→pitch law validated 16× below its calibration, and a withdrawn 19% (2026-08-24) ⚠️ *withdrawn*
+- [LOOKITUP](LOOKITUP) — why two sessions ground for six hours on something that was written down (2026-08-18)
+- [MATRIX](MATRIX) — the conversion matrix: four sources, eight conversions (2026-08-22)
+- [MATRIXALIGN](MATRIXALIGN) — the conversion bank was built from the wrong source list
+- [MATRIXKEYS](MATRIXKEYS) — five keys, and why the aggregation rule had to change with them
+- [MATRIXRESULT](MATRIXRESULT) — the conversion matrix ran, and all three findings were the instrument (2026-08-23)
+- [MATRIXV4](MATRIXV4) — the confidence score, rebuilt on measures that survived review (2026-09-04)
+- [MEASCONCURRENT](MEASCONCURRENT) — two captures on one rig produce a file that passes every check (2026-09-07)
+- [MODELPARAMS](MODELPARAMS) — carry choke group / one-shot / key-track / round-robin (design)
+- [MODWHEEL](MODWHEEL) — modwheel→depth on every path, and the data-entry fallback (filed 2026-09-14)
+- [MONO](MONO) — Stereo is the default; mono is a vintage-fit reduction (2026-07-29)
+- [N79NOREVERSAL](N79NOREVERSAL) — the note-79 sign reversal does not reproduce (2026-08-22)
+- [NAMEBITFLIP](NAMEBITFLIP) — a one-bit name corruption in sampler RAM, and why it matters to us (2026-08-24)
+- [NAMEBYTE](NAMEBYTE) — name fields decoded as ASCII (E4B/EMU3 DONE; EIII/SF2/MPC60 open)
+- [NAMEHIST](NAMEHIST) — the one published commit message that still names a preset
+- [NOISEFLOOR](NOISEFLOOR) — the pre-roll is not a noise floor
+- [NOISESRC](NOISESRC) — a taper is a de-click on a one-shot and a tremolo on a loop (2026-08-17)
+- [NOISESRC-2](NOISESRC-2) — building a measuring instrument, and rejecting two versions of it (2026-08-22)
+- [NOTESWAP](NOTESWAP) — a capture reproducing another program’s audio, proven by correlation (2026-09-07)
+- [NYQUISTNULL](NYQUISTNULL) — an under-sampled envelope and a dead destination give the same null ⚠️ *withdrawn*
+- [OSFILE](OSFILE) — Auditing the corpus count: the raw-byte bank scan over-counted by 9% (2026-08-01)
+- [PANMOD](PANMOD) — carrying dynamic panning across all four formats: the plan
+- [PARSERPERF](PARSERPERF) — Parser performance pass: the cost was a handful of per-sample loops and two directory walks, not the algorithms (2026-07-29)
+- [PEAKFORPERC](PEAKFORPERC) — windowed RMS is not a level statistic on percussive material
+- [POLEFIT](POLEFIT) — the corner-fitting instrument, rescued from `tests/` (2026-09-02)
+- [POLY](POLY) — Per-note voice budget: teaching the size/fit path that stereo costs double (2026-08-01)
+- [POWEROFF](POWEROFF) — every symptom fitted, and nobody enumerated the cheapest cause (2026-08-18)
+- [PRESETORDER](PRESETORDER) — preset order and program numbers survive the trip
+- [PRG8](PRG8) — the one unexplained program was not anomalous either (2026-08-22, RESOLVED)
+- [PROSEGUARD](PROSEGUARD) — a caveat in a docstring does not defend against a printed number (2026-08-18)
+- [RAMPSUBJECT](RAMPSUBJECT) — the ch5 ramp numbers are contaminated; measure on a sine
+- [READNEVERFAILS](READNEVERFAILS) — four interfaces in one night where a bad read returns a well-formed answer (2026-09-06)
+- [RESAMPALIAS](RESAMPALIAS) — `resample_to_rate` aliased worse than the code it was better than (FIXED 2026-08-02)
+- [RIGHTNUMBER](RIGHTNUMBER) — when the measurement survives and the explanation does not (2026-08-18)
+- [RIGNOISEFLOOR](RIGNOISEFLOOR) — the measured run-to-run floor, and what sits above it (2026-09-07)
+- [RULER](RULER) — a ruler that saturates against its source is measuring the source
+- [SAMEDETECTOR](SAMEDETECTOR) — a quantity is comparable because of how it was produced, not what it is called (2026-09-07)
+- [SAMPLINGSCHEME](SAMPLINGSCHEME) — a synthetic validates the estimator, not the sampling scheme (2026-09-07)
+- [SELFMATCH](SELFMATCH) — five ways a process/liveness check answers about itself (2026-09-07)
+- [SIBCHECK](SIBCHECK) — three sibling findings checked against our own corpora (2026-08-15)
+- [SILENCEGATE](SILENCEGATE) — silence does not clip
+- [SOURCELEVELPROXY](SOURCELEVELPROXY) — sample level does not stand in for a missing source column (2026-09-07)
+- [SPACEEPREDICT](SPACEEPREDICT) — what v12 should sound like, written down before anyone hears it (2026-08-31)
+- [SSCENTSDEPTHS](SSCENTSDEPTHS) — the filter depths carry cents, and that dissolves FENVFULLSCALE rather than deciding it (2026-08-25)
+- [STALEBUILD](STALEBUILD) — rebuilding into the same directory leaves the old files
+- [STALEDIR](STALEDIR) — an absent medium serves a cached directory that passes every validity check (2026-09-07)
+- [STALEREPORT](STALEREPORT) — the failures that outlive their truth (2026-08-22)
+- [TAGKEYEDMAP](TAGKEYEDMAP) — per-route capture files broke the rig→program map (2026-09-07)
+- [TC3STEREO](TC3STEREO) — the AKAI half could never have answered the stereo question (2026-08-22, CORRECTION)
+- [VELHW1](VELHW1) — first hardware hearing of the velocity work: two of four presets verify, two are floor-limited (2026-09-04)
+- [VELPIVOT](VELPIVOT) — the pivot mismatch is a level, and the level moves DOWN (2026-09-04)
+- [VELPLUSHDRM](VELPLUSHDRM) — MEASURED: `Vel+` does not clip; +43 dB of clean headroom and the ceiling is in the cord (2026-09-04)
+- [WAVFMT](WAVFMT) — `load_wav` rejected every WAV that is not format code 0x0001 (FIXED 2026-08-02)
+- [WINDOWCONF](WINDOWCONF) — confidence is window-dependent, and the spread is itself a measure
+- [WINDOWONSET](WINDOWONSET) — a 5 ms anchor shift can cost 1.8 dB at the start of a note
+- [WRITETWICEREADONCE](WRITETWICEREADONCE) — a field written in two places and read in one (2026-09-07)
+- [WRONGLAYER](WRONGLAYER) — a positive control on the transport is not one on the measurement (2026-08-18)
+
+---
+
+*302 sections, 11 of them withdrawn. Generated from `docs/RESOLUTION_NOTES.md` in the repository, which is the source of truth for all of it.*
